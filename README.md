@@ -1,16 +1,76 @@
-# React + Vite
+# GTA Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+GTA Hub — русскоязычная игровая энциклопедия по Grand Theft Auto V и GTA Online. Проект помогает просматривать каталог транспорта, оружия и персонажей, сохранять избранное, сравнивать автомобили и работать с пошаговыми гайдами.
 
-Currently, two official plugins are available:
+## Основные функции
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Каталог автомобилей с поиском, фильтрацией и сортировкой.
+- Подробные карточки транспорта с известными характеристиками и источниками.
+- Каталоги оружия и персонажей GTA V.
+- Избранное на LocalStorage.
+- Сравнение от двух до трёх автомобилей.
+- Шесть интерактивных гайдов с процентом выполнения.
+- Прогресс гайдов на LocalStorage.
+- Глобальный поиск по всем основным разделам.
+- Адаптивный интерфейс для компьютеров и мобильных устройств.
+- Обработка повреждённых данных LocalStorage.
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- Vite
+- JavaScript
+- CSS
+- LocalStorage
+- Oxlint
 
-## Expanding the Oxlint configuration
+Дополнительные UI-библиотеки и внешние API для работы сайта не используются.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Структура проекта
+
+```text
+src/
+  components/       Переиспользуемые компоненты интерфейса
+    vehicles/       Компоненты каталога и карточек транспорта
+  data/             Локальные игровые каталоги и навигация
+  utils/            Работа с LocalStorage и проверка данных
+  App.jsx           Состояние приложения и переключение разделов
+  App.css           Основные стили интерфейса
+  index.css         Базовые глобальные стили
+public/
+  favicon.svg       Собственный favicon GTA Hub
+README.md           Инструкция по проекту
+REFLECTION.md       Краткое описание процесса разработки
+```
+
+## Локальный запуск
+
+Требуется Node.js и npm.
+
+```bash
+npm install
+npm run dev
+```
+
+После запуска откройте адрес, который покажет Vite, обычно `http://localhost:5173`.
+
+## Проверка проекта
+
+```bash
+npm run lint
+npm run build
+```
+
+Готовые файлы сборки находятся в каталоге `dist/`.
+
+## Публикация на Vercel
+
+Проект не требует серверного API. Для публикации можно импортировать репозиторий в Vercel и использовать параметры:
+
+- Framework Preset: Vite
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+Ссылка на опубликованный проект:
+
+`https://ВАШ-ПРОЕКТ.vercel.app`
