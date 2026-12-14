@@ -1,15 +1,21 @@
 import Icon from './Icon'
+import VehicleCatalog from './vehicles/VehicleCatalog'
+import ReferenceCatalog from './ReferenceCatalog'
+import { weapons } from '../data/weapons'
+import { characters } from '../data/characters'
 
 const sectionDescriptions = {
   Транспорт: 'Каталог и справочник транспорта.',
-  Оружие: 'Справочник оружия GTA V и GTA Online.',
-  Персонажи: 'Персонажи и ключевые герои вселенной.',
+  Оружие: 'Каталог оружия GTA V и GTA Online.',
+  Персонажи: 'Главные герои и персонажи истории GTA V.',
   Гайды: 'Полезные гайды и практические инструкции.',
   'Сравнение транспорта': 'Сравнительная таблица характеристик транспорта.',
   Избранное: 'Сохранённые пользователем материалы.',
 }
 
-function SectionPage({ title, searchQuery, onBack }) {
+function SectionPage({ title, searchQuery, onSearchChange, onBack }) {
+  const isVehicleSection = title === 'Транспорт'
+
   return (
     <section className="section-page">
       <button type="button" className="back-button" onClick={onBack}>
@@ -21,7 +27,16 @@ function SectionPage({ title, searchQuery, onBack }) {
         <p>{sectionDescriptions[title]}</p>
       </div>
 
-      {searchQuery ? (
+      {isVehicleSection ? (
+        <VehicleCatalog
+          searchQuery={searchQuery}
+          onSearchChange={onSearchChange}
+        />
+      ) : title === 'Оружие' ? (
+        <ReferenceCatalog items={weapons} icon="weapon" searchQuery={searchQuery} />
+      ) : title === 'Персонажи' ? (
+        <ReferenceCatalog items={characters} icon="person" searchQuery={searchQuery} />
+      ) : searchQuery ? (
         <div className="empty-state">
           <Icon name="search" size={26} />
           <h3>Поиск в разделе «{title}»</h3>

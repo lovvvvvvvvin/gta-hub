@@ -46,6 +46,7 @@ function App() {
             <SectionPage
               title={activeSection}
               searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
               onBack={() => handleSectionChange('Главная')}
             />
           )}
