@@ -3,8 +3,18 @@ import { vehicles } from '../../data/vehicles'
 import VehicleCard from './VehicleCard'
 import VehicleDetails from './VehicleDetails'
 import Icon from '../Icon'
+import { isFavorite } from '../../utils/userData'
 
-function VehicleCatalog({ searchQuery, onSearchChange }) {
+function VehicleCatalog({
+  searchQuery,
+  onSearchChange,
+  favorites,
+  onToggleFavorite,
+  compareIds,
+  onToggleCompare,
+  compareNotice,
+  onOpenComparison,
+}) {
   const [selectedClass, setSelectedClass] = useState('Все классы')
   const [sortBy, setSortBy] = useState('name-asc')
   const [selectedVehicle, setSelectedVehicle] = useState(null)
@@ -45,6 +55,17 @@ function VehicleCatalog({ searchQuery, onSearchChange }) {
 
   return (
     <div className="vehicle-catalog">
+      {compareIds.length > 0 && (
+        <div className="vehicle-selection-summary" aria-live="polite">
+          <span>
+            Для сравнения выбрано: {compareIds.length} из 3
+            {compareNotice && <strong>{compareNotice}</strong>}
+          </span>
+          <button type="button" onClick={onOpenComparison}>
+            Открыть сравнение
+          </button>
+        </div>
+      )}
       <div className="catalog-toolbar">
         <label className="catalog-search">
           <Icon name="search" size={18} />
@@ -88,6 +109,10 @@ function VehicleCatalog({ searchQuery, onSearchChange }) {
               key={vehicle.id}
               vehicle={vehicle}
               onSelect={setSelectedVehicle}
+              isFavorite={isFavorite(favorites, 'vehicle', vehicle.id)}
+              onToggleFavorite={onToggleFavorite}
+              isCompared={compareIds.includes(vehicle.id)}
+              onToggleCompare={onToggleCompare}
             />
           ))}
         </div>

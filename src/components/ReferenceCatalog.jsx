@@ -2,8 +2,16 @@ import { useMemo, useState } from 'react'
 import Icon from './Icon'
 import ReferenceCard from './ReferenceCard'
 import ReferenceDetails from './ReferenceDetails'
+import { isFavorite } from '../utils/userData'
 
-function ReferenceCatalog({ items, icon, searchQuery }) {
+function ReferenceCatalog({
+  items,
+  icon,
+  type,
+  favorites = [],
+  onToggleFavorite,
+  searchQuery,
+}) {
   const [selectedCategory, setSelectedCategory] = useState('Все категории')
   const [selectedItem, setSelectedItem] = useState(null)
 
@@ -66,6 +74,9 @@ function ReferenceCatalog({ items, icon, searchQuery }) {
               key={item.id}
               item={item}
               icon={icon}
+              type={type}
+              isFavorite={isFavorite(favorites, type, item.id)}
+              onToggleFavorite={onToggleFavorite}
               onSelect={setSelectedItem}
             />
           ))}

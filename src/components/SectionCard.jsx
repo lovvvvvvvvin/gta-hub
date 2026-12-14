@@ -9,6 +9,7 @@ function SectionCard({ card, onClick }) {
       <span className="card-content">
         <strong>{card.title}</strong>
         <span>{card.description}</span>
+        <small className="card-count">{card.countLabel}</small>
       </span>
       <span className="card-arrow">
         <Icon name="arrow" size={18} />

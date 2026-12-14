@@ -1,6 +1,6 @@
 import SectionCard from './SectionCard'
 
-function MainPage({ cards, searchQuery, onCardClick }) {
+function MainPage({ cards, onCardClick }) {
   return (
     <>
       <section className="welcome-block">
@@ -20,7 +20,6 @@ function MainPage({ cards, searchQuery, onCardClick }) {
             <p className="eyebrow">Разделы</p>
             <h2 id="sections-title">Основные разделы</h2>
           </div>
-          {searchQuery && <span className="result-count">{cards.length} найдено</span>}
         </div>
 
         {cards.length > 0 ? (

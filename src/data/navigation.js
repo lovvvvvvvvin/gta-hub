@@ -11,22 +11,22 @@ export const navigationItems = [
 export const sectionCards = [
   {
     title: 'Транспорт',
-    description: 'Каталог транспорта и техническая информация.',
+    description: 'Каталог автомобилей с классами и характеристиками.',
     icon: 'car',
   },
   {
     title: 'Оружие',
-    description: 'Оружейный справочник для GTA V и GTA Online.',
+    description: 'Оружейный каталог с категориями и источниками.',
     icon: 'weapon',
   },
   {
     title: 'Персонажи',
-    description: 'Герои и ключевые персонажи вселенной GTA.',
+    description: 'Главные герои и персонажи истории GTA V.',
     icon: 'person',
   },
   {
     title: 'Гайды',
-    description: 'Практические инструкции и полезные заметки.',
+    description: 'Пошаговые руководства с сохранением прогресса.',
     icon: 'book',
   },
 ]
